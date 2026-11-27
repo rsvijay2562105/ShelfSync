@@ -1,0 +1,34 @@
+### Register a new user
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Student",
+  "email": "test@student.com",
+  "password": "password123",
+  "phone": "9876543210",
+  "address": "123 Campus Road",
+  "user_type": "Student"
+}
+
+
+
+### Login as that user
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@student.com",
+  "password": "password123"
+}
+
+
+
+### Staff login
+POST http://localhost:3000/api/auth/staff-login
+Content-Type: application/json
+
+{
+  "email": "vijay@library.com",
+  "password": "87654321"
+}
