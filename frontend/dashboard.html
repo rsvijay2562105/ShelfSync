@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CU Library — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background decorative elements -->
+<div class="ambient-glow glow-amber"></div>
+<div class="ambient-glow glow-teal"></div>
+<div class="grid-texture"></div>
+
+<!-- Sidebar navigation drawer -->
+<aside id="sidebar" class="sidebar glass">
+  <div class="sidebar-header">
+    <span class="brand-mark">CU</span>
+    <span class="topbar-title">CU Library</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-link active" data-view="view-home">Dashboard</a>
+    <a href="#" class="nav-link" data-view="view-catalog">Catalog</a>
+    <a href="#" class="nav-link user-only" data-view="view-my-loans">My Loans</a>
+    <a href="#" class="nav-link staff-only" data-view="view-manage-books">Manage Books</a>
+    <a href="#" class="nav-link staff-only" data-view="view-manage-users">Manage Users</a>
+    <a href="#" class="nav-link staff-only" data-view="view-issue">Issue / Return</a>
+  </nav>
+</aside>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<!-- Top navigation bar -->
+<nav class="topbar glass">
+  <button id="hamburger-btn" class="icon-btn">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+  <div class="topbar-right">
+    <div class="profile-wrap">
+      <button id="profile-btn" class="profile-circle">A</button>
+      <div id="profile-menu" class="profile-menu glass">
+        <div class="theme-toggle-row">
+          <span>Theme</span>
+          <div class="theme-toggle-track" id="theme-switch">
+            <div class="theme-toggle-knob">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+            </div>
+          </div>
+        </div>
+        <button id="manage-profile-btn">Manage profile</button>
+        <button id="logout-btn">Sign out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="dashboard">
+
+  <!-- ================= HOME VIEW ================= -->
+  <div id="view-home" class="view active">
+    <section class="reveal hero-section">
+      <p class="eyebrow-greeting" id="greeting-text">Good morning</p>
+      <h1 id="welcome-heading">Welcome back</h1>
+      <p class="subtitle">Here's what's happening in the catalog today.</p>
+    </section>
+
+    <section class="reveal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Library notices</h2>
+        <button id="add-notice-btn" class="btn-small staff-only" style="display:none;">+ Add notice</button>
+      </div>
+      <div id="notice-list" class="notice-list"></div>
+    </section>
+
+    <section class="reveal">
+      <h2>Recently added</h2>
+      <div id="recent-books-grid" class="cards-grid"></div>
+    </section>
+  </div>
+
+  <!-- ================= CATALOG VIEW ================= -->
+  <div id="view-catalog" class="view">
+    <h2>Browse the catalog</h2>
+    <div class="search-sort-row">
+      <input type="text" id="catalog-search" class="search-input" placeholder="Search by title or genre...">
+      <div class="sort-wrap">
+        <svg class="sort-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 4h8M4 8h5M4 12h2" stroke="#9CA0B3" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <select id="catalog-sort" class="sort-select">
+          <option value="title-asc">Title A–Z</option>
+          <option value="title-desc">Title Z–A</option>
+          <option value="year-desc">Newest published</option>
+          <option value="year-asc">Oldest published</option>
+          <option value="available-first">Available first</option>
+        </select>
+      </div>
+    </div>
+    <div id="books-grid" class="cards-grid"></div>
+  </div>
+
+  <!-- ================= MY LOANS VIEW (students/faculty) ================= -->
+  <div id="view-my-loans" class="view">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>Your current loans</h2>
+      <button id="view-my-history-btn" class="btn-small">View my borrowing history</button>
+    </div>
+    <div id="loans-list" class="loans-list"></div>
+  </div>
+
+  <!-- ================= MANAGE BOOKS VIEW (staff only) ================= -->
+  <div id="view-manage-books" class="view">
+    <h2>Staff actions</h2>
+    <div class="staff-actions-grid">
+      <div class="neomorph-card">
+        <h3>Add a book</h3>
+        <p>Add a new title to the catalog.</p>
+        <button class="btn-primary" id="open-add-book">Add book</button>
+      </div>
+    </div>
+
+    <h2 style="margin-top:48px;">All books</h2>
+    <input type="text" id="book-search" class="search-input" placeholder="Search by title or ISBN...">
+    <div id="manage-books-list" class="users-list"></div>
+  </div>
+
+  <!-- ================= MANAGE USERS VIEW (staff only) ================= -->
+  <div id="view-manage-users" class="view">
+    <h2>Manage users</h2>
+    <div class="search-sort-row">
+      <input type="text" id="user-search" class="search-input" placeholder="Search by name or email...">
+      <div class="sort-wrap">
+        <svg class="sort-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 4h8M4 8h5M4 12h2" stroke="#9CA0B3" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <select id="user-sort" class="sort-select">
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+          <option value="type-student">Student first</option>
+          <option value="type-faculty">Faculty first</option>
+        </select>
+      </div>
+    </div>
+    <div id="users-list" class="users-list"></div>
+  </div>
+
+    <!-- ================= ISSUE / RETURN VIEW (staff only) ================= -->
+  <div id="view-issue" class="view">
+    <h2>Issue / Return</h2>
+    <div class="issue-fines-grid">
+      <div class="neomorph-card">
+        <h3>Issue a book</h3>
+        <p>Check out a copy to a student or faculty member.</p>
+        <button class="btn-primary" id="open-issue">Issue</button>
+      </div>
+      <div class="neomorph-card pending-fines-card" id="pending-fines-card">
+        <h3>Pending fines</h3>
+        <p id="pending-fines-summary">Loading...</p>
+        <p class="pending-fines-hint">Click to view details →</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:48px;">Currently borrowed</h2>
+    <input type="text" id="active-loans-search" class="search-input" placeholder="Search by user or book...">
+    <div id="active-loans-list" class="users-list"></div>
+
+    <h2 style="margin-top:48px;">Transaction history</h2>
+    <div class="search-sort-row">
+      <input type="text" id="txn-search" class="search-input" placeholder="Search by user or book...">
+      <div class="sort-wrap">
+        <svg class="sort-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 4h8M4 8h5M4 12h2" stroke="#9CA0B3" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <select id="txn-sort" class="sort-select">
+          <option value="date-desc">Newest first</option>
+          <option value="date-asc">Oldest first</option>
+          <option value="due-asc">Due date (earliest)</option>
+          <option value="fine-desc">Fine (highest)</option>
+        </select>
+      </div>
+    </div>
+    <div id="txn-list" class="users-list"></div>
+  </div>
+
+</main>
+
+<!-- ================= MODAL: Edit User ================= -->
+<div id="edit-user-modal" class="modal-overlay">
+  <div class="modal glass">
+    <h3>Edit user</h3>
+    <label>Name</label>
+    <input type="text" id="edit-name">
+    <label>Email</label>
+    <input type="email" id="edit-email">
+    <label>Phone</label>
+    <input type="text" id="edit-phone">
+    <label>Address</label>
+    <input type="text" id="edit-address">
+    <label>Type</label>
+    <select id="edit-type">
+      <option value="Student">Student</option>
+      <option value="Faculty">Faculty</option>
+    </select>
+    <label>New password (leave blank to keep current)</label>
+    <input type="password" id="edit-password" placeholder="••••••••" autocomplete="new-password">
+    <div class="modal-actions">
+      <button id="cancel-edit-user" class="btn-ghost">Cancel</button>
+      <button id="save-edit-user" class="btn-primary">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<div id="user-history-modal" class="modal-overlay">
+  <div class="modal glass" style="max-width:600px;">
+    <h3 id="user-history-title">Borrowing history</h3>
+    <div id="user-history-list" class="users-list"></div>
+    <div class="modal-actions">
+      <button id="close-user-history" class="btn-ghost btn-small-action">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="manage-profile-modal" class="modal-overlay">
+  <div class="modal glass">
+    <h3>Manage profile</h3>
+    <label>Name</label>
+    <input type="text" id="profile-name" disabled>
+    <label>Email</label>
+    <input type="email" id="profile-email" disabled>
+    <label>New password (leave blank to keep current)</label>
+    <input type="password" id="profile-password" placeholder="••••••••" autocomplete="new-password">
+    <div class="modal-actions">
+      <button id="cancel-manage-profile" class="btn-ghost">Cancel</button>
+      <button id="save-manage-profile" class="btn-primary">Save changes</button>
+    </div>
+  </div>
+</div>
+<!-- ================= MODAL: Edit Book ================= -->
+<div id="edit-book-modal" class="modal-overlay">
+  <div class="modal glass">
+    <h3>Edit book</h3>
+    <label>Title</label>
+    <input type="text" id="edit-book-title">
+    <label>ISBN</label>
+    <input type="text" id="edit-book-isbn">
+    <label>Publisher</label>
+    <select id="edit-book-publisher"></select>
+    <label>Year published</label>
+    <input type="number" id="edit-book-year">
+    <label>Genre</label>
+    <select id="edit-book-genre">
+      <option value="Fiction">Fiction</option>
+      <option value="Non-Fiction">Non-Fiction</option>
+      <option value="Science">Science</option>
+      <option value="History">History</option>
+      <option value="Biography">Biography</option>
+      <option value="Fantasy">Fantasy</option>
+      <option value="Technology">Technology</option>
+      <option value="Reference">Reference</option>
+      <option value="Children's">Children's</option>
+      <option value="Other">Other</option>
+    </select>
+    <label>Edition</label>
+    <input type="text" id="edit-book-edition">
+    <label>Status</label>
+    <select id="edit-book-status">
+      <option value="available">Available</option>
+      <option value="unavailable">Unavailable</option>
+    </select>
+    <div class="modal-actions">
+      <button id="cancel-edit-book" class="btn-ghost">Cancel</button>
+      <button id="save-edit-book" class="btn-primary">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL: Add Book ================= -->
+<div id="add-book-modal" class="modal-overlay">
+  <div class="modal glass">
+    <h3>Add a book</h3>
+
+    <label>Title</label>
+    <input type="text" id="new-book-title" placeholder="Book title" autocomplete="off">
+
+    <label>ISBN</label>
+    <input type="text" id="new-book-isbn" placeholder="978..." autocomplete="off">
+
+    <label>Author</label>
+    <div class="inline-field">
+      <select id="new-book-author"></select>
+      <button type="button" class="btn-small" id="add-author-btn">+ New</button>
+    </div>
+
+    <label>Publisher</label>
+    <div class="inline-field">
+      <select id="new-book-publisher"></select>
+      <button type="button" class="btn-small" id="add-publisher-btn">+ New</button>
+    </div>
+
+    <label>Year published</label>
+    <input type="number" id="new-book-year" placeholder="2024">
+
+    <label>Genre</label>
+    <select id="new-book-genre">
+      <option value="Fiction">Fiction</option>
+      <option value="Non-Fiction">Non-Fiction</option>
+      <option value="Science">Science</option>
+      <option value="History">History</option>
+      <option value="Biography">Biography</option>
+      <option value="Fantasy">Fantasy</option>
+      <option value="Technology">Technology</option>
+      <option value="Reference">Reference</option>
+      <option value="Children's">Children's</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label>Edition</label>
+    <input type="text" id="new-book-edition" placeholder="1st">
+
+    <label>Number of copies</label>
+    <input type="number" id="new-book-copies" placeholder="1" min="1" value="1">
+
+    <div class="modal-actions">
+      <button id="cancel-add-book" class="btn-ghost btn-small-action">Cancel</button>
+      <button id="save-add-book" class="btn-primary">Add book</button>
+    </div>
+  </div>
+</div>
+
+<div id="edit-notice-modal" class="modal-overlay">
+  <div class="modal glass">
+    <h3>Notice</h3>
+    <label>Tag</label>
+    <input type="text" id="notice-tag" placeholder="e.g. Notice, New arrivals">
+    <label>Message</label>
+    <input type="text" id="notice-message" placeholder="Notice text">
+    <div class="modal-actions">
+      <button id="cancel-edit-notice" class="btn-ghost btn-small-action">Cancel</button>
+      <button id="save-edit-notice" class="btn-primary">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="issue-book-modal" class="modal-overlay">
+  <div class="modal glass">
+    <h3>Issue a book</h3>
+    <label>Student / Faculty</label>
+    <select id="issue-user"></select>
+    <label>Available copy</label>
+    <select id="issue-copy"></select>
+    <label>Due date</label>
+    <input type="date" id="issue-due-date">
+    <div class="modal-actions">
+      <button id="cancel-issue-book" class="btn-ghost btn-small-action">Cancel</button>
+      <button id="save-issue-book" class="btn-primary">Issue book</button>
+    </div>
+  </div>
+</div>
+<div id="pending-fines-modal" class="modal-overlay">
+  <div class="modal glass" style="max-width:600px;">
+    <h3>Overdue books & pending fines</h3>
+    <div id="pending-fines-detail-list" class="users-list"></div>
+    <div class="modal-actions">
+      <button id="close-pending-fines" class="btn-ghost btn-small-action">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
